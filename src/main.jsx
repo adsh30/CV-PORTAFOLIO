@@ -58,10 +58,21 @@ function Navbar() {
 function Hero() {
   return (
     <section className="hero shell" id="inicio" aria-labelledby="nombre">
-      <div className="hero-content">
-        <h1 id="nombre">Angélica Daniela<br className="hidden sm:block" /> <span>Solís Hernández</span></h1>
+      <div className="hero-intro">
+        <h1 id="nombre">Angélica Daniela <span>Solís Hernández</span></h1>
         <p className="role">Ingeniera de Sistemas · Desarrolladora Full Stack <span>(AI-Driven Development)</span></p>
         <p className="location"><MapPin size={17} aria-hidden="true" /> Puerto Ordaz, Edo. Bolívar, Venezuela</p>
+      </div>
+      <div className="portrait">
+        <div className="portrait-orbit" aria-hidden="true" />
+        <img src="./retrato-angelica.webp" width="960" height="720" alt="Retrato de Angélica Solís" fetchPriority="high" />
+        <ul className="portrait-stack" aria-label="Tecnologías principales">
+          <li><CodeXml size={16} aria-hidden="true" /> React</li>
+          <li><Server size={16} aria-hidden="true" /> Node.js</li>
+          <li><Database size={16} aria-hidden="true" /> Supabase</li>
+        </ul>
+      </div>
+      <div className="hero-content">
         <p className="hero-summary">Lidero el desarrollo y la puesta en producción de sistemas empresariales y plataformas web con React, Node.js, Tailwind CSS y Supabase. Mi experiencia en servidores e infraestructura abarca todo el ciclo, desde la implementación hasta la operación.</p>
         <div className="flex flex-wrap gap-3">
           <a className="button button-primary" href="#proyectos">Ver proyectos <ArrowDown size={17} aria-hidden="true" /></a>
@@ -72,15 +83,6 @@ function Hero() {
           <ExternalLink href={github}><GitFork size={16} aria-hidden="true" /> GitHub</ExternalLink>
           <a href={'mailto:' + email}><Mail size={16} aria-hidden="true" /> Correo</a>
         </div>
-      </div>
-      <div className="portrait">
-        <div className="portrait-orbit" aria-hidden="true" />
-        <img src="./retrato-angelica.webp" width="960" height="720" alt="Retrato de Angélica Solís" fetchPriority="high" />
-        <ul className="portrait-stack" aria-label="Tecnologías principales">
-          <li><CodeXml size={16} aria-hidden="true" /> React</li>
-          <li><Server size={16} aria-hidden="true" /> Node.js</li>
-          <li><Database size={16} aria-hidden="true" /> Supabase</li>
-        </ul>
       </div>
     </section>
   )
