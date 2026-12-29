@@ -303,10 +303,10 @@ function CursorCode() {
   useEffect(() => {
     const code = codeRef.current
     let idleTimer
-    const stopScrolling = () => code.removeAttribute('data-moving')
+    const pauseTyping = () => code.removeAttribute('data-moving')
     const hideCode = () => {
       clearTimeout(idleTimer)
-      stopScrolling()
+      pauseTyping()
       code.removeAttribute('data-visible')
     }
 
@@ -320,7 +320,7 @@ function CursorCode() {
       code.setAttribute('data-visible', '')
       code.setAttribute('data-moving', '')
       clearTimeout(idleTimer)
-      idleTimer = setTimeout(stopScrolling, 300)
+      idleTimer = setTimeout(pauseTyping, 700)
     }
 
     window.addEventListener('pointermove', moveCode, { passive: true })
@@ -340,9 +340,15 @@ function CursorCode() {
         <defs>
           <pattern id="portfolio-code" width="380" height="168" patternUnits="userSpaceOnUse">
             {codeLines.map((line, index) => (
-              <text key={line} x={20} y={18 + index * 19} fill={index % 2 ? '#82bdfe' : '#ffc07d'} xmlSpace="preserve">
-                {line}
-              </text>
+              <g key={line} transform={'translate(20 ' + (18 + index * 19) + ')'}>
+                <clipPath id={'portfolio-code-line-' + index}>
+                  <rect className="cursor-code-reveal" y="-13" width={line.length * 7.23} height="18"
+                    style={{ '--characters': line.length, '--line-index': index }} />
+                </clipPath>
+                <text clipPath={'url(#portfolio-code-line-' + index + ')'} fill={index % 2 ? '#94c9ff' : '#ffca91'} xmlSpace="preserve">
+                  {line}
+                </text>
+              </g>
             ))}
           </pattern>
         </defs>
