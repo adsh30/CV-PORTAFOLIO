@@ -303,10 +303,9 @@ function CursorCode() {
   useEffect(() => {
     const code = codeRef.current
     let idleTimer
-    const pauseTyping = () => code.removeAttribute('data-moving')
     const hideCode = () => {
       clearTimeout(idleTimer)
-      pauseTyping()
+      code.removeAttribute('data-moving')
       code.removeAttribute('data-visible')
     }
 
@@ -320,7 +319,7 @@ function CursorCode() {
       code.setAttribute('data-visible', '')
       code.setAttribute('data-moving', '')
       clearTimeout(idleTimer)
-      idleTimer = setTimeout(pauseTyping, 700)
+      idleTimer = setTimeout(hideCode, 180)
     }
 
     window.addEventListener('pointermove', moveCode, { passive: true })
