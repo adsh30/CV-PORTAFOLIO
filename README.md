@@ -26,7 +26,9 @@ public/
   capturas/                   Capturas WebP de proyectos y demos
   retrato-angelica.webp        Retrato optimizado con fondo transparente
   CV-ING.ANGELICA.SOLIS_.pdf    CV descargable
-  marca.svg                    Marca y favicon
+  favicon-angelica-32.png      Favicon de la caricatura (32 px)
+  favicon-angelica-64.png      Favicon de la caricatura (64 px)
+  marca.svg                    Marca de la barra de navegación
 src/
   main.jsx                     Componentes y secciones de la página
   profile.js                   Proyectos, demos, trayectoria y enlaces
