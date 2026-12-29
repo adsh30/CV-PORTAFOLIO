@@ -62,7 +62,6 @@ function Hero() {
   return (
     <section className="hero shell" id="inicio" aria-labelledby="nombre">
       <div className="hero-content">
-        <p className="availability"><span aria-hidden="true" /> Disponible para trabajo remoto</p>
         <h1 id="nombre">Angélica Daniela<br className="hidden sm:block" /> <span>Solís Hernández</span></h1>
         <p className="role">Ingeniera de Sistemas · Desarrolladora Full Stack <span>(AI-Driven Development)</span></p>
         <p className="location"><MapPin size={17} aria-hidden="true" /> Puerto Ordaz, Edo. Bolívar, Venezuela</p>
@@ -71,13 +70,20 @@ function Hero() {
           <a className="button button-primary" href="#proyectos">Ver proyectos <ArrowDown size={17} aria-hidden="true" /></a>
           <a className="button button-outline" href="#contacto">Contactar <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
+        <p className="availability"><span aria-hidden="true" /> Disponible para trabajo remoto</p>
         <div className="hero-social flex flex-wrap gap-x-5 gap-y-2">
           <ExternalLink href={github}><GitFork size={16} aria-hidden="true" /> GitHub</ExternalLink>
           <a href={'mailto:' + email}><Mail size={16} aria-hidden="true" /> Correo</a>
         </div>
       </div>
       <div className="portrait">
-        <img src="./angelica-solis.webp" width="960" height="1280" alt="Retrato de Angélica Solís" fetchPriority="high" />
+        <div className="portrait-orbit" aria-hidden="true" />
+        <img src="./retrato-angelica.webp" width="960" height="720" alt="Retrato de Angélica Solís" fetchPriority="high" />
+        <ul className="portrait-stack" aria-label="Tecnologías principales">
+          <li><CodeXml size={16} aria-hidden="true" /> React</li>
+          <li><Server size={16} aria-hidden="true" /> Node.js</li>
+          <li><Database size={16} aria-hidden="true" /> Supabase</li>
+        </ul>
       </div>
     </section>
   )
@@ -113,7 +119,9 @@ function Projects() {
           const Icon = projectIcons[index]
           return (
             <article className={'card project ' + (index === 0 ? 'featured lg:col-span-2' : '')} key={project.name}>
-              <span className="card-icon"><Icon size={21} aria-hidden="true" /></span>
+              <div className={'project-art project-art-' + (index + 1)} aria-hidden="true">
+                <Icon size={32} strokeWidth={1.5} />
+              </div>
               <h3>{project.name}</h3>
               {project.organization && <p className="organization">{project.organization}</p>}
               <p className="project-description">{project.description}</p>
