@@ -5,7 +5,6 @@ import {
   GraduationCap, Mail, Map, MapPin, Menu, Server, Sparkles, X,
 } from 'lucide-react'
 import { courses, demos, education, email, experience, github, mggRepositories, projects, repositories, skills } from './profile'
-import '@fontsource-variable/inter/wght.css'
 import './styles.css'
 
 const navigation = [
@@ -103,7 +102,11 @@ function Tags({ tags }) {
 function About() {
   return (
     <Section id="sobre-mi" title="Sobre mí" className="about">
-      <p>Desarrollo herramientas para equipos que necesitan centralizar información y automatizar tareas. Combino el desarrollo de aplicaciones con experiencia en soporte técnico, redes y administración de servidores.</p>
+      <div className="about-copy">
+        <p>Soy ingeniera de sistemas y desarrolladora Full Stack en Puerto Ordaz, Venezuela. Diseño y pongo en producción aplicaciones para equipos que necesitan reunir sus datos y simplificar tareas diarias. En Mineral Group Guayana desarrollé la web corporativa y dos sistemas ERP integrados, con módulos para tesorería, compras, nómina, inventario y mantenimiento.</p>
+        <p>Mi experiencia también abarca la infraestructura que sostiene esas aplicaciones. En CVG Venalum lideré la implementación y optimización de sistemas de reducción de planta con Laravel sobre Linux. Allí administré entornos Hyper-V, gestioné redes y DHCP, y realicé mantenimiento preventivo de servidores HP y Dell.</p>
+        <p>Trabajo con React, Node.js, Tailwind CSS y Supabase. Uso Claude AI como apoyo en el desarrollo, Git para el control de versiones y despliegue continuo para llevar los cambios a producción. Estoy disponible para oportunidades remotas de desarrollo Full Stack.</p>
+      </div>
       <div className="stat"><strong>6</strong><span>sistemas y plataformas<br /> en producción</span></div>
     </Section>
   )
