@@ -77,6 +77,7 @@ function Hero() {
       </div>
       <div className="portrait">
         <div className="portrait-orbit" aria-hidden="true" />
+        <CursorCode />
         <img src="./retrato-angelica.webp" width="960" height="720" alt={t("Retrato de Angélica Solís")} fetchPriority="high" />
         <ul className="portrait-stack" aria-label={t("Tecnologías principales")}>
           <li><CodeXml size={16} aria-hidden="true" /> React</li>
@@ -302,6 +303,7 @@ function CursorCode() {
 
   useEffect(() => {
     const code = codeRef.current
+    const portrait = code.parentElement
     let idleTimer
     const hideCode = () => {
       clearTimeout(idleTimer)
@@ -314,21 +316,22 @@ function CursorCode() {
         hideCode()
         return
       }
-      code.style.setProperty('--cursor-x', event.clientX + 'px')
-      code.style.setProperty('--cursor-y', event.clientY + 'px')
+      const { left, top } = portrait.getBoundingClientRect()
+      code.style.setProperty('--cursor-x', (event.clientX - left) + 'px')
+      code.style.setProperty('--cursor-y', (event.clientY - top) + 'px')
       code.setAttribute('data-visible', '')
       code.setAttribute('data-moving', '')
       clearTimeout(idleTimer)
       idleTimer = setTimeout(hideCode, 180)
     }
 
-    window.addEventListener('pointermove', moveCode, { passive: true })
-    document.documentElement.addEventListener('pointerleave', hideCode)
+    portrait.addEventListener('pointermove', moveCode, { passive: true })
+    portrait.addEventListener('pointerleave', hideCode)
     window.addEventListener('blur', hideCode)
     return () => {
       hideCode()
-      window.removeEventListener('pointermove', moveCode)
-      document.documentElement.removeEventListener('pointerleave', hideCode)
+      portrait.removeEventListener('pointermove', moveCode)
+      portrait.removeEventListener('pointerleave', hideCode)
       window.removeEventListener('blur', hideCode)
     }
   }, [])
@@ -371,7 +374,6 @@ function App() {
   const translate = (text) => language === 'en' ? (english.get(text) ?? text) : text
   return (
     <Translation.Provider value={translate}>
-      <CursorCode />
       <Navbar language={language} setLanguage={setLanguage} />
       <main id="contenido" tabIndex={-1}>
         <Hero />
