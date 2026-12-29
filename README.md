@@ -27,9 +27,9 @@ public/
   retrato-angelica.webp        Retrato optimizado con fondo transparente
   CV-ING.ANGELICA.SOLIS_.pdf    CV descargable
   favicon-angelica-32.png      Favicon de la caricatura (32 px)
-  favicon-angelica-64.png      Favicon de la caricatura (64 px)
-  marca.svg                    Marca de la barra de navegación
+  favicon-angelica-64.png      Favicon y caricatura de la barra de navegación
 src/
+  english.js                   Traducciones al inglés
   main.jsx                     Componentes y secciones de la página
   profile.js                   Proyectos, demos, trayectoria y enlaces
   styles.css                   Tailwind y estilos del portafolio

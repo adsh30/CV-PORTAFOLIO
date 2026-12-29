@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDown, ArrowUp, ArrowUpRight, CodeXml, Database, Download, GitFork,
   GraduationCap, Mail, Map, MapPin, Menu, Server, Sparkles, X,
 } from 'lucide-react'
 import { courses, demos, education, email, experience, github, mggRepositories, projects, repositories, skills } from './profile'
+import { english } from './english'
 import './styles.css'
+
+const Translation = createContext((text) => text)
 
 const navigation = [
   ['sobre-mi', 'Sobre mí'],
@@ -20,12 +23,13 @@ function ExternalLink(props) {
   return <a target="_blank" rel="noopener noreferrer" {...props} />
 }
 
-function Navbar() {
+function Navbar({ language, setLanguage }) {
+  const t = useContext(Translation)
   const [open, setOpen] = useState(false)
   const menuButton = useRef(null)
   return (
     <>
-      <a className="skip" href="#contenido">Saltar al contenido</a>
+      <a className="skip" href="#contenido">{t("Saltar al contenido")}</a>
       <header className="topbar" onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
           setOpen(false)
@@ -34,19 +38,26 @@ function Navbar() {
       }}>
         <div className="shell nav-inner">
           <a className="brand" href="#inicio" onClick={() => setOpen(false)}>
-            <img src="./marca.svg" width="32" height="32" alt="" />
-            Angélica Solís
+            <img src="./favicon-angelica-64.png" width="36" height="36" alt="" />
+            <span>{t("Ingeniero Angélica Solis")}</span>
           </a>
-          <button ref={menuButton} className="icon-button menu-toggle" type="button" onClick={() => setOpen(!open)}
-            aria-controls="navegacion" aria-expanded={open} aria-label={open ? 'Cerrar menú' : 'Abrir menú'}>
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
-          <nav id="navegacion" className={open ? 'nav-links is-open' : 'nav-links'} aria-label="Navegación principal">
+          <div className="nav-controls">
+            <button className="icon-button language-toggle" type="button"
+              aria-label={t("Idioma") + ": " + t(language === 'es' ? "Inglés" : "Español")}
+              onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}>
+              <span lang={language === 'es' ? 'en' : 'es'}>{language === 'es' ? 'EN' : 'ES'}</span>
+            </button>
+            <button ref={menuButton} className="icon-button menu-toggle" type="button" onClick={() => setOpen(!open)}
+              aria-controls="navegacion" aria-expanded={open} aria-label={t(open ? 'Cerrar menú' : 'Abrir menú')}>
+              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
+          <nav id="navegacion" className={open ? 'nav-links is-open' : 'nav-links'} aria-label={t("Navegación principal")}>
             {navigation.map(([id, label]) => (
-              <a key={id} href={'#' + id} onClick={() => setOpen(false)}>{label}</a>
+              <a key={id} href={'#' + id} onClick={() => setOpen(false)}>{t(label)}</a>
             ))}
             <a className="button button-outline download" download href="./CV-ING.ANGELICA.SOLIS_.pdf" onClick={() => setOpen(false)}>
-              <Download size={15} aria-hidden="true" /> Descargar CV (PDF)
+              <Download size={15} aria-hidden="true" /> {t("Descargar CV (PDF)")}
             </a>
           </nav>
         </div>
@@ -56,32 +67,33 @@ function Navbar() {
 }
 
 function Hero() {
+  const t = useContext(Translation)
   return (
     <section className="hero shell" id="inicio" aria-labelledby="nombre">
       <div className="hero-intro">
         <h1 id="nombre">Angélica Daniela <span>Solís Hernández</span></h1>
-        <p className="role">Ingeniera de Sistemas · Desarrolladora Full Stack <span>(AI-Driven Development)</span></p>
-        <p className="location"><MapPin size={17} aria-hidden="true" /> Puerto Ordaz, Edo. Bolívar, Venezuela</p>
+        <p className="role">{t("Ingeniera de Sistemas · Desarrolladora Full Stack")} <span>(AI-Driven Development)</span></p>
+        <p className="location"><MapPin size={17} aria-hidden="true" /> {t("Puerto Ordaz, Edo. Bolívar, Venezuela")}</p>
       </div>
       <div className="portrait">
         <div className="portrait-orbit" aria-hidden="true" />
-        <img src="./retrato-angelica.webp" width="960" height="720" alt="Retrato de Angélica Solís" fetchPriority="high" />
-        <ul className="portrait-stack" aria-label="Tecnologías principales">
+        <img src="./retrato-angelica.webp" width="960" height="720" alt={t("Retrato de Angélica Solís")} fetchPriority="high" />
+        <ul className="portrait-stack" aria-label={t("Tecnologías principales")}>
           <li><CodeXml size={16} aria-hidden="true" /> React</li>
           <li><Server size={16} aria-hidden="true" /> Node.js</li>
           <li><Database size={16} aria-hidden="true" /> Supabase</li>
         </ul>
       </div>
       <div className="hero-content">
-        <p className="hero-summary">Lidero el desarrollo y la puesta en producción de sistemas empresariales y plataformas web con React, Node.js, Tailwind CSS y Supabase. Mi experiencia en servidores e infraestructura abarca todo el ciclo, desde la implementación hasta la operación.</p>
+        <p className="hero-summary">{t("Lidero el desarrollo y la puesta en producción de sistemas empresariales y plataformas web con React, Node.js, Tailwind CSS y Supabase. Mi experiencia en servidores e infraestructura abarca todo el ciclo, desde la implementación hasta la operación.")}</p>
         <div className="flex flex-wrap gap-3">
-          <a className="button button-primary" href="#proyectos">Ver proyectos <ArrowDown size={17} aria-hidden="true" /></a>
-          <a className="button button-outline" href="#contacto">Contactar <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="button button-primary" href="#proyectos">{t("Ver proyectos")} <ArrowDown size={17} aria-hidden="true" /></a>
+          <a className="button button-outline" href="#contacto">{t("Contactar")} <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
-        <p className="availability"><span aria-hidden="true" /> Disponible para trabajo remoto</p>
+        <p className="availability"><span aria-hidden="true" /> {t("Disponible para trabajo remoto")}</p>
         <div className="hero-social flex flex-wrap gap-x-5 gap-y-2">
           <ExternalLink href={github}><GitFork size={16} aria-hidden="true" /> GitHub</ExternalLink>
-          <a href={'mailto:' + email}><Mail size={16} aria-hidden="true" /> Correo</a>
+          <a href={'mailto:' + email}><Mail size={16} aria-hidden="true" /> {t("Correo")}</a>
         </div>
       </div>
     </section>
@@ -98,84 +110,88 @@ function Section({ id, title, children, className = '' }) {
 }
 
 function Tags({ tags }) {
-  return <ul className="tags flex flex-wrap gap-2">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+  const t = useContext(Translation)
+  return <ul className="tags flex flex-wrap gap-2">{tags.map((tag) => <li key={tag}>{t(tag)}</li>)}</ul>
 }
 
 function About() {
+  const t = useContext(Translation)
   return (
-    <Section id="sobre-mi" title="Sobre mí" className="about">
+    <Section id="sobre-mi" title={t("Sobre mí")} className="about">
       <div className="about-copy">
-        <p>Soy ingeniera de sistemas y desarrolladora Full Stack en Puerto Ordaz, Venezuela. Diseño y pongo en producción aplicaciones para equipos que necesitan reunir sus datos y simplificar tareas diarias. En Mineral Group Guayana desarrollé la web corporativa y dos sistemas ERP integrados, con módulos para tesorería, compras, nómina, inventario y mantenimiento.</p>
-        <p>Mi experiencia también abarca la infraestructura que sostiene esas aplicaciones. En CVG Venalum lideré la implementación y optimización de sistemas de reducción de planta con Laravel sobre Linux. Allí administré entornos Hyper-V, gestioné redes y DHCP, y realicé mantenimiento preventivo de servidores HP y Dell.</p>
-        <p>Trabajo con React, Node.js, Tailwind CSS y Supabase. Uso Claude AI como apoyo en el desarrollo, Git para el control de versiones y despliegue continuo para llevar los cambios a producción. Estoy disponible para oportunidades remotas de desarrollo Full Stack.</p>
+        <p>{t("Soy ingeniera de sistemas y desarrolladora Full Stack en Puerto Ordaz, Venezuela. Diseño y pongo en producción aplicaciones para equipos que necesitan reunir sus datos y simplificar tareas diarias. En Mineral Group Guayana desarrollé la web corporativa y dos sistemas ERP integrados, con módulos para tesorería, compras, nómina, inventario y mantenimiento.")}</p>
+        <p>{t("Mi experiencia también abarca la infraestructura que sostiene esas aplicaciones. En CVG Venalum lideré la implementación y optimización de sistemas de reducción de planta con Laravel sobre Linux. Allí administré entornos Hyper-V, gestioné redes y DHCP, y realicé mantenimiento preventivo de servidores HP y Dell.")}</p>
+        <p>{t("Trabajo con React, Node.js, Tailwind CSS y Supabase. Uso Claude AI como apoyo en el desarrollo, Git para el control de versiones y despliegue continuo para llevar los cambios a producción. Estoy disponible para oportunidades remotas de desarrollo Full Stack.")}</p>
       </div>
-      <div className="stat"><strong>6</strong><span>sistemas y plataformas<br /> en producción</span></div>
+      <div className="stat"><strong>6</strong><span>{t("sistemas y plataformas en producción")}</span></div>
     </Section>
   )
 }
 
 function ProjectPreview({ screenshot, name }) {
+  const t = useContext(Translation)
   return (
     <img className="project-preview" src={'./capturas/' + screenshot} width="1120" height="630"
-      alt={'Captura de ' + name} loading="lazy" decoding="async" />
+      alt={t('Captura de') + ' ' + t(name)} loading="lazy" decoding="async" />
   )
 }
 
 function Projects() {
+  const t = useContext(Translation)
   return (
-    <Section id="proyectos" title="Proyectos destacados">
+    <Section id="proyectos" title={t("Proyectos destacados")}>
       <div className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {projects.map((project, index) => (
           <article className={'card project ' + (index < 2 ? 'lg:col-span-3' : 'lg:col-span-2')} key={project.name}>
             <ProjectPreview screenshot={project.screenshot} name={project.name} />
-            <h3>{project.name}</h3>
+            <h3>{t(project.name)}</h3>
             {project.organization && <p className="organization">{project.organization}</p>}
-            <p className="project-description">{project.description}</p>
+            <p className="project-description">{t(project.description)}</p>
             <Tags tags={project.tags} />
-            <ExternalLink className="project-link project-link-primary" href={project.url} aria-label={'Ver sitio de ' + project.name + ' (abre en otra pestaña)'}>
-              Ver sitio <ArrowUpRight size={16} aria-hidden="true" />
+            <ExternalLink className="project-link project-link-primary" href={project.url} aria-label={t('Ver sitio de') + ' ' + t(project.name) + ' ' + t('(abre en otra pestaña)')}>
+              {t("Ver sitio")} <ArrowUpRight size={16} aria-hidden="true" />
             </ExternalLink>
           </article>
         ))}
       </div>
-      <h3 className="demo-heading">Demos de GitHub</h3>
+      <h3 className="demo-heading">{t("Demos de GitHub")}</h3>
       <div className="demo-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {demos.map(({ name, description, url, source, screenshot }) => (
           <article className="card project" key={name}>
             <ProjectPreview screenshot={screenshot} name={name} />
-            <h3>{name}</h3>
-            <p className="project-description">{description}</p>
+            <h3>{t(name)}</h3>
+            <p className="project-description">{t(description)}</p>
             <div className="demo-links flex flex-wrap gap-x-4">
-              <ExternalLink className="project-link project-link-primary" href={url} aria-label={'Ver demo de ' + name + ' (abre en otra pestaña)'}>
-                Ver demo <ArrowUpRight size={16} aria-hidden="true" />
+              <ExternalLink className="project-link project-link-primary" href={url} aria-label={t('Ver demo de') + ' ' + t(name) + ' ' + t('(abre en otra pestaña)')}>
+                {t("Ver demo")} <ArrowUpRight size={16} aria-hidden="true" />
               </ExternalLink>
-              <ExternalLink className="project-link project-link-source" href={source} aria-label={'Ver código de ' + name + ' (abre en otra pestaña)'}>
-                Código <GitFork size={16} aria-hidden="true" />
+              <ExternalLink className="project-link project-link-source" href={source} aria-label={t('Ver código de') + ' ' + t(name) + ' ' + t('(abre en otra pestaña)')}>
+                {t("Código")} <GitFork size={16} aria-hidden="true" />
               </ExternalLink>
             </div>
           </article>
         ))}
       </div>
-      <h3 id="repositorios-mgg" className="demo-heading">Repositorios de Mgg-Sistemas</h3>
+      <h3 id="repositorios-mgg" className="demo-heading">{t("Repositorios de Mgg-Sistemas")}</h3>
       <ul aria-labelledby="repositorios-mgg" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {mggRepositories.map(({ name, description, url }) => (
           <li key={url}>
             <ExternalLink className="card repo-card" href={url}>
               <GitFork size={18} aria-hidden="true" />
               <span>
-                <strong>{name}</strong>
-                <small>{description}</small>
+                <strong>{t(name)}</strong>
+                <small>{t(description)}</small>
               </span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </ExternalLink>
           </li>
         ))}
       </ul>
-      <h3 className="repo-heading">Otros repositorios</h3>
+      <h3 className="repo-heading">{t("Otros repositorios")}</h3>
       <ul className="repo-links flex flex-wrap gap-x-5 gap-y-1">
         {repositories.map(({ name, url }) => (
           <li key={name}>
-            <ExternalLink href={url}>{name} <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
+            <ExternalLink href={url}>{t(name)} <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
           </li>
         ))}
       </ul>
@@ -184,16 +200,17 @@ function Projects() {
 }
 
 function Experience() {
+  const t = useContext(Translation)
   return (
-    <Section id="experiencia" title="Experiencia laboral">
+    <Section id="experiencia" title={t("Experiencia laboral")}>
       <ol className="timeline">
         {experience.map(({ company, role, dates, details }) => (
           <li key={company} className="timeline-entry">
-            <p className="dates">{dates}</p>
+            <p className="dates">{t(dates)}</p>
             <div>
               <h3>{company}</h3>
-              <p className="organization">{role}</p>
-              <ul className="details">{details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              <p className="organization">{t(role)}</p>
+              <ul className="details">{details.map((detail) => <li key={detail}>{t(detail)}</li>)}</ul>
             </div>
           </li>
         ))}
@@ -203,15 +220,16 @@ function Experience() {
 }
 
 function Skills() {
+  const t = useContext(Translation)
   return (
-    <Section id="habilidades" title="Habilidades técnicas">
+    <Section id="habilidades" title={t("Habilidades técnicas")}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map(({ title, tags }, index) => {
           const Icon = skillIcons[index]
           return (
             <article className={'card skill ' + (index === 0 ? 'lg:row-span-2' : '')} key={title}>
               <span className="card-icon"><Icon size={20} aria-hidden="true" /></span>
-              <h3>{title}</h3>
+              <h3>{t(title)}</h3>
               <Tags tags={tags} />
             </article>
           )
@@ -222,22 +240,23 @@ function Skills() {
 }
 
 function Education() {
+  const t = useContext(Translation)
   return (
-    <Section id="formacion" title="Educación y certificaciones">
+    <Section id="formacion" title={t("Educación y certificaciones")}>
       <div className="grid gap-4 md:grid-cols-2">
         <article className="card">
           <span className="card-icon"><GraduationCap size={22} aria-hidden="true" /></span>
-          <h3>Formación académica</h3>
+          <h3>{t("Formación académica")}</h3>
           <ul className="education-list">
             {education.map(({ title, institution, year }) => (
-              <li key={title}><div><strong>{title}</strong><span>{institution}</span></div><time>{year}</time></li>
+              <li key={title}><div><strong>{t(title)}</strong><span>{institution}</span></div><time>{year}</time></li>
             ))}
           </ul>
         </article>
         <article className="card">
-          <h3>Cursos</h3>
+          <h3>{t("Cursos")}</h3>
           <ul className="education-list">
-            {courses.map(({ title, year }) => <li key={title}><span>{title}</span><time>{year}</time></li>)}
+            {courses.map(({ title, year }) => <li key={title}><span>{t(title)}</span><time>{year}</time></li>)}
           </ul>
         </article>
       </div>
@@ -246,12 +265,13 @@ function Education() {
 }
 
 function Contact() {
+  const t = useContext(Translation)
   return (
     <footer id="contacto" tabIndex={-1} className="shell section" aria-labelledby="contacto-titulo">
       <div className="contact-panel">
         <div>
-          <h2 id="contacto-titulo">Hablemos de tu próximo proyecto.</h2>
-          <p>Estoy disponible para oportunidades laborales remotas en desarrollo Full Stack.</p>
+          <h2 id="contacto-titulo">{t("Hablemos de tu próximo proyecto.")}</h2>
+          <p>{t("Estoy disponible para oportunidades laborales remotas en desarrollo Full Stack.")}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a className="button button-primary" href={'mailto:' + email}><Mail size={17} aria-hidden="true" /> {email}</a>
@@ -260,47 +280,94 @@ function Contact() {
       </div>
       <div className="footer-line">
         <span>Angélica Solís · Puerto Ordaz, Venezuela</span>
-        <a href="#inicio">Volver arriba <ArrowUp size={16} aria-hidden="true" /></a>
+        <a href="#inicio">{t("Volver arriba")} <ArrowUp size={16} aria-hidden="true" /></a>
       </div>
     </footer>
   )
 }
 
-function CursorGrid() {
-  const gridRef = useRef(null)
+const codeLines = [
+  'import { createRoot } from "react"',
+  'const project = await loadPortfolio()',
+  'export function App() {',
+  '  return <Portfolio projects={project} />',
+  '}',
+  '// Build, test, deploy',
+  'const data = await supabase.from("projects")',
+  '  .select("name, stack")',
+]
+
+function CursorCode() {
+  const codeRef = useRef(null)
 
   useEffect(() => {
-    const grid = gridRef.current
-    const hideGrid = () => grid.removeAttribute('data-visible')
-
-    function moveGrid(event) {
-      if (event.pointerType !== 'mouse') {
-        hideGrid()
-        return
-      }
-      grid.style.setProperty('--cursor-x', event.clientX + 'px')
-      grid.style.setProperty('--cursor-y', event.clientY + 'px')
-      grid.setAttribute('data-visible', '')
+    const code = codeRef.current
+    let idleTimer
+    const stopScrolling = () => code.removeAttribute('data-moving')
+    const hideCode = () => {
+      clearTimeout(idleTimer)
+      stopScrolling()
+      code.removeAttribute('data-visible')
     }
 
-    window.addEventListener('pointermove', moveGrid, { passive: true })
-    document.documentElement.addEventListener('pointerleave', hideGrid)
-    window.addEventListener('blur', hideGrid)
+    function moveCode(event) {
+      if (event.pointerType !== 'mouse') {
+        hideCode()
+        return
+      }
+      code.style.setProperty('--cursor-x', event.clientX + 'px')
+      code.style.setProperty('--cursor-y', event.clientY + 'px')
+      code.setAttribute('data-visible', '')
+      code.setAttribute('data-moving', '')
+      clearTimeout(idleTimer)
+      idleTimer = setTimeout(stopScrolling, 300)
+    }
+
+    window.addEventListener('pointermove', moveCode, { passive: true })
+    document.documentElement.addEventListener('pointerleave', hideCode)
+    window.addEventListener('blur', hideCode)
     return () => {
-      window.removeEventListener('pointermove', moveGrid)
-      document.documentElement.removeEventListener('pointerleave', hideGrid)
-      window.removeEventListener('blur', hideGrid)
+      hideCode()
+      window.removeEventListener('pointermove', moveCode)
+      document.documentElement.removeEventListener('pointerleave', hideCode)
+      window.removeEventListener('blur', hideCode)
     }
   }, [])
 
-  return <div ref={gridRef} className="cursor-grid" aria-hidden="true" />
+  return (
+    <div ref={codeRef} className="cursor-code" aria-hidden="true">
+      <svg className="cursor-code-lines" width="100%" focusable="false">
+        <defs>
+          <pattern id="portfolio-code" width="380" height="168" patternUnits="userSpaceOnUse">
+            {codeLines.map((line, index) => (
+              <text key={line} x={20} y={18 + index * 19} fill={index % 2 ? '#82bdfe' : '#ffc07d'} xmlSpace="preserve">
+                {line}
+              </text>
+            ))}
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#portfolio-code)" />
+      </svg>
+    </div>
+  )
 }
 
 function App() {
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'es')
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = language === 'en'
+      ? 'Angélica Solís | Systems Engineer and Full-Stack Developer'
+      : 'Angélica Solís | Ingeniera de Sistemas y Full Stack'
+    localStorage.setItem('portfolio-language', language)
+  }, [language])
+
+  const translate = (text) => language === 'en' ? (english.get(text) ?? text) : text
   return (
-    <>
-      <CursorGrid />
-      <Navbar />
+    <Translation.Provider value={translate}>
+      <CursorCode />
+      <Navbar language={language} setLanguage={setLanguage} />
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
@@ -310,7 +377,7 @@ function App() {
         <Education />
       </main>
       <Contact />
-    </>
+    </Translation.Provider>
   )
 }
 
