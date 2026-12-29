@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDown, ArrowUp, ArrowUpRight, CodeXml, Database, Download, GitFork,
@@ -266,9 +266,40 @@ function Contact() {
   )
 }
 
+function CursorGrid() {
+  const gridRef = useRef(null)
+
+  useEffect(() => {
+    const grid = gridRef.current
+    const hideGrid = () => grid.removeAttribute('data-visible')
+
+    function moveGrid(event) {
+      if (event.pointerType !== 'mouse') {
+        hideGrid()
+        return
+      }
+      grid.style.setProperty('--cursor-x', event.clientX + 'px')
+      grid.style.setProperty('--cursor-y', event.clientY + 'px')
+      grid.setAttribute('data-visible', '')
+    }
+
+    window.addEventListener('pointermove', moveGrid, { passive: true })
+    document.documentElement.addEventListener('pointerleave', hideGrid)
+    window.addEventListener('blur', hideGrid)
+    return () => {
+      window.removeEventListener('pointermove', moveGrid)
+      document.documentElement.removeEventListener('pointerleave', hideGrid)
+      window.removeEventListener('blur', hideGrid)
+    }
+  }, [])
+
+  return <div ref={gridRef} className="cursor-grid" aria-hidden="true" />
+}
+
 function App() {
   return (
     <>
+      <CursorGrid />
       <Navbar />
       <main id="contenido" tabIndex={-1}>
         <Hero />
