@@ -62,6 +62,15 @@ export const repositories = [
   { name: 'Golden Touch 1127 C.A.', url: 'https://github.com/adsh30/Golden-Touch-1127-CA' },
 ]
 
+export const mggRepositories = [
+  { name: 'MGG', description: 'Sistema empresarial de Mineral Group Guayana', url: 'https://github.com/Mgg-Sistemas/MGG' },
+  { name: 'Control de Combustible', description: 'Registro y control de combustible', url: 'https://github.com/Mgg-Sistemas/Control-de-Combustible' },
+  { name: 'La Cantera', description: 'Sistema de control interno de la cantera', url: 'https://github.com/Mgg-Sistemas/lacantera' },
+  { name: 'Golden Touch 1127 C.A.', description: 'Sistema de gestión de Golden Touch', url: 'https://github.com/Mgg-Sistemas/Golden-Touch-1127-CA' },
+  { name: 'Jeliro Metals Trading', description: 'Sitio web corporativo de Jeliro Metals', url: 'https://github.com/Mgg-Sistemas/JeliroMetalsTrading' },
+  { name: 'Sistema Escoltas', description: 'Plataforma para la gestión de escoltas', url: 'https://github.com/Mgg-Sistemas/Sistema_Escoltas' },
+]
+
 export const experience = [
   {
     company: 'Mineral Group Guayana C.A.',

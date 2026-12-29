@@ -83,6 +83,11 @@ h3 { font-size: 1.13rem; font-weight: 700; line-height: 1.3; letter-spacing: -.0
 .demo-grid .project-link::after { content: none; }
 .demo-links { margin-top: auto; }
 .demo-heading { margin-block: 2rem .9rem; font-size: 1.35rem; }
+.repo-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: start; height: 100%; padding: .85rem; }
+.repo-card:hover { border-color: #8ba778; }
+.repo-card svg { margin-top: .1rem; color: var(--accent); }
+.repo-card strong { display: block; font-size: .9rem; }
+.repo-card small { display: block; margin-top: .15rem; color: var(--muted); font-size: .78rem; }
 .repo-heading { margin-block: 1.25rem .3rem; font-size: .95rem; }
 .repo-links a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2rem; color: var(--muted); font-size: .85rem; }
 .repo-links a:hover { color: var(--accent); }

@@ -5,7 +5,7 @@ import {
   Download, GitFork, Globe, GraduationCap, Layers3, Mail, Map, MapPin,
   Menu, PanelTop, Server, Sparkles, X,
 } from 'lucide-react'
-import { courses, demos, education, email, experience, github, projects, repositories, skills } from './profile'
+import { courses, demos, education, email, experience, github, mggRepositories, projects, repositories, skills } from './profile'
 import '@fontsource-variable/inter/wght.css'
 import './styles.css'
 
@@ -143,6 +143,21 @@ function Projects() {
           </article>
         ))}
       </div>
+      <h3 id="repositorios-mgg" className="demo-heading">Repositorios de Mgg-Sistemas</h3>
+      <ul aria-labelledby="repositorios-mgg" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {mggRepositories.map(({ name, description, url }) => (
+          <li key={url}>
+            <ExternalLink className="card repo-card" href={url}>
+              <GitFork size={18} aria-hidden="true" />
+              <span>
+                <strong>{name}</strong>
+                <small>{description}</small>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
       <h3 className="repo-heading">Otros repositorios</h3>
       <ul className="repo-links flex flex-wrap gap-x-5 gap-y-1">
         {repositories.map(({ name, url }) => (
