@@ -8,30 +8,35 @@ export const projects = [
     description: 'Centraliza Tesorería, Compras, Nómina, Inventario, Combustible y Mantenimiento en una suite de sistemas integrados.',
     tags: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
     url: 'https://sistema.mineralgroupguayana.com/',
+    screenshot: 'mineral-group.webp',
   },
   {
     name: 'Sistema Golden Touch 1127',
     description: 'Reúne la plataforma web y las herramientas de gestión de Golden Touch 1127.',
     tags: ['Plataforma web', 'Gestión'],
     url: 'https://sistema.goldentouch1127.com/',
+    screenshot: 'golden-touch.webp',
   },
   {
     name: 'Jeliro Metals',
     description: 'Web corporativa que reúne la presentación de la empresa en un espacio público.',
     tags: ['Web corporativa'],
     url: 'https://www.jelirometals.com/',
+    screenshot: 'jeliro-metals.webp',
   },
   {
     name: 'SOS La Guaira',
     description: 'Plataforma web que ofrece un punto de acceso en línea a SOS La Guaira.',
     tags: ['Plataforma web'],
     url: 'https://www.soslaguaira.com/',
+    screenshot: 'sos-la-guaira.webp',
   },
   {
     name: 'Sistema Escoltas',
     description: 'Plataforma web de apoyo a la gestión operativa de escoltas.',
     tags: ['Aplicación web', 'Gestión operativa'],
     url: 'https://sistemaescoltas.com/',
+    screenshot: 'sistema-escoltas.webp',
   },
 ]
 
@@ -40,18 +45,21 @@ export const demos = [
     name: 'Más Vida · Menú digital',
     description: 'Demo de carta digital para un restaurante en Orinokia.',
     url: 'https://adsh30.github.io/demo-menu/',
+    screenshot: 'menu-mas-vida.webp',
     source: 'https://github.com/adsh30/demo-menu',
   },
   {
     name: 'Panas Delivery Pizza · Menú digital',
     description: 'Carta web de pizzería con categorías e imágenes de los platos.',
     url: 'https://adsh30.github.io/demo-panaspizza/',
+    screenshot: 'menu-panas-pizza.webp',
     source: 'https://github.com/adsh30/demo-panaspizza',
   },
   {
     name: 'Inventario MGG',
     description: 'Demo modular del sistema de inventarios de Mineral Group Guayana C.A., construido con HTML, CSS y JavaScript.',
     url: 'https://adsh30.github.io/demo-sistema-inventario-MGG/',
+    screenshot: 'inventario-mgg.webp',
     source: 'https://github.com/adsh30/demo-sistema-inventario-MGG',
   },
 ]

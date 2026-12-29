@@ -23,6 +23,7 @@ npm run preview
 ```text
 .github/workflows/pages.yml    Compilación y publicación en GitHub Pages
 public/
+  capturas/                   Capturas WebP de proyectos y demos
   retrato-angelica.webp        Retrato optimizado con fondo transparente
   CV-ING.ANGELICA.SOLIS_.pdf    CV descargable
   marca.svg                    Marca y favicon

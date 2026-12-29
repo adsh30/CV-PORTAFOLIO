@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, BriefcaseBusiness, CodeXml, Database,
-  Download, GitFork, Globe, GraduationCap, Layers3, Mail, Map, MapPin,
-  Menu, PanelTop, Server, Sparkles, X,
+  ArrowDown, ArrowUp, ArrowUpRight, CodeXml, Database, Download, GitFork,
+  GraduationCap, Mail, Map, MapPin, Menu, Server, Sparkles, X,
 } from 'lucide-react'
 import { courses, demos, education, email, experience, github, mggRepositories, projects, repositories, skills } from './profile'
 import '@fontsource-variable/inter/wght.css'
@@ -16,7 +15,6 @@ const navigation = [
   ['habilidades', 'Habilidades'],
   ['contacto', 'Contacto'],
 ]
-const projectIcons = [Layers3, PanelTop, Globe, Globe, BriefcaseBusiness]
 const skillIcons = [CodeXml, Database, Server, Map, Sparkles]
 
 function ExternalLink(props) {
@@ -111,40 +109,42 @@ function About() {
   )
 }
 
+function ProjectPreview({ screenshot, name }) {
+  return (
+    <img className="project-preview" src={'./capturas/' + screenshot} width="1120" height="630"
+      alt={'Captura de ' + name} loading="lazy" decoding="async" />
+  )
+}
+
 function Projects() {
   return (
     <Section id="proyectos" title="Proyectos destacados">
-      <div className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => {
-          const Icon = projectIcons[index]
-          return (
-            <article className={'card project ' + (index === 0 ? 'featured lg:col-span-2' : '')} key={project.name}>
-              <div className={'project-art project-art-' + (index + 1)} aria-hidden="true">
-                <Icon size={32} strokeWidth={1.5} />
-              </div>
-              <h3>{project.name}</h3>
-              {project.organization && <p className="organization">{project.organization}</p>}
-              <p className="project-description">{project.description}</p>
-              <Tags tags={project.tags} />
-              <ExternalLink className="project-link" href={project.url} aria-label={'Ver sitio de ' + project.name + ' (abre en otra pestaña)'}>
-                Ver sitio <ArrowUpRight size={16} aria-hidden="true" />
-              </ExternalLink>
-            </article>
-          )
-        })}
+      <div className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        {projects.map((project, index) => (
+          <article className={'card project ' + (index < 2 ? 'lg:col-span-3' : 'lg:col-span-2')} key={project.name}>
+            <ProjectPreview screenshot={project.screenshot} name={project.name} />
+            <h3>{project.name}</h3>
+            {project.organization && <p className="organization">{project.organization}</p>}
+            <p className="project-description">{project.description}</p>
+            <Tags tags={project.tags} />
+            <ExternalLink className="project-link project-link-primary" href={project.url} aria-label={'Ver sitio de ' + project.name + ' (abre en otra pestaña)'}>
+              Ver sitio <ArrowUpRight size={16} aria-hidden="true" />
+            </ExternalLink>
+          </article>
+        ))}
       </div>
       <h3 className="demo-heading">Demos de GitHub</h3>
       <div className="demo-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {demos.map(({ name, description, url, source }) => (
+        {demos.map(({ name, description, url, source, screenshot }) => (
           <article className="card project" key={name}>
-            <span className="card-icon"><PanelTop size={20} aria-hidden="true" /></span>
+            <ProjectPreview screenshot={screenshot} name={name} />
             <h3>{name}</h3>
             <p className="project-description">{description}</p>
             <div className="demo-links flex flex-wrap gap-x-4">
-              <ExternalLink className="project-link" href={url} aria-label={'Ver demo de ' + name + ' (abre en otra pestaña)'}>
+              <ExternalLink className="project-link project-link-primary" href={url} aria-label={'Ver demo de ' + name + ' (abre en otra pestaña)'}>
                 Ver demo <ArrowUpRight size={16} aria-hidden="true" />
               </ExternalLink>
-              <ExternalLink className="project-link" href={source} aria-label={'Ver código de ' + name + ' (abre en otra pestaña)'}>
+              <ExternalLink className="project-link project-link-source" href={source} aria-label={'Ver código de ' + name + ' (abre en otra pestaña)'}>
                 Código <GitFork size={16} aria-hidden="true" />
               </ExternalLink>
             </div>
