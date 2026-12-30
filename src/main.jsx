@@ -141,9 +141,9 @@ function Projects() {
   const t = useContext(Translation)
   return (
     <Section id="proyectos" title={t("Proyectos destacados")}>
-      <div className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-        {projects.map((project, index) => (
-          <article className={'card project ' + (index < 2 ? 'lg:col-span-3' : 'lg:col-span-2')} key={project.name}>
+      <div className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <article className="card project" key={project.name}>
             <ProjectPreview screenshot={project.screenshot} name={project.name} />
             <h3>{t(project.name)}</h3>
             {project.organization && <p className="organization">{project.organization}</p>}

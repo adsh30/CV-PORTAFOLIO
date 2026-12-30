@@ -39,6 +39,13 @@ export const projects = [
     url: 'https://sistemaescoltas.com/',
     screenshot: 'sistema-escoltas.webp',
   },
+  {
+    name: 'Minería Internacional TS C.A.',
+    description: 'Sitio corporativo de la productora de agregados con acceso a su sistema de control interno de cantera.',
+    tags: ['React', 'Vite', 'TypeScript', 'Supabase'],
+    url: 'https://mineriainternacionalts.com/',
+    screenshot: 'mineria-internacional-ts.webp',
+  },
 ]
 
 export const demos = [

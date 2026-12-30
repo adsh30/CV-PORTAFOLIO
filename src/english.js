@@ -1,4 +1,5 @@
 export const english = new Map([
+  ["Sitio corporativo de la productora de agregados con acceso a su sistema de control interno de cantera.","Corporate website for an aggregates producer, with access to its internal quarry management system."],
   ["Sobre mí","About me"],
   ["Proyectos","Projects"],
   ["Experiencia","Experience"],
