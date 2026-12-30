@@ -1,5 +1,6 @@
 export const email = 'angelicadsh30@gmail.com'
 export const github = 'https://github.com/adsh30'
+const sosLaGuairaUrl = 'https://www.soslaguaira.com/'
 
 export const projects = [
   {
@@ -28,7 +29,7 @@ export const projects = [
     name: 'SOS La Guaira',
     description: 'Plataforma web que ofrece un punto de acceso en línea a SOS La Guaira.',
     tags: ['Plataforma web'],
-    url: 'https://www.soslaguaira.com/',
+    url: sosLaGuairaUrl,
     screenshot: 'sos-la-guaira.webp',
   },
   {
@@ -68,12 +69,13 @@ export const repositories = [
   { name: 'Programa de ventas en PHP', url: 'https://github.com/adsh30/programa_ventas_php' },
   { name: 'SISCON CECIAMB', url: 'https://github.com/adsh30/SISCON-CECIAMB' },
   { name: 'Golden Touch 1127 C.A.', url: 'https://github.com/adsh30/Golden-Touch-1127-CA' },
+  { name: 'Control de Combustible', url: 'https://github.com/Mgg-Sistemas/Control-de-Combustible' },
 ]
 
 export const mggRepositories = [
-  { name: 'MGG', description: 'Sistema empresarial de Mineral Group Guayana', url: 'https://github.com/Mgg-Sistemas/MGG' },
-  { name: 'Control de Combustible', description: 'Registro y control de combustible', url: 'https://github.com/Mgg-Sistemas/Control-de-Combustible' },
-  { name: 'La Cantera', description: 'Sistema de control interno de la cantera', url: 'https://github.com/Mgg-Sistemas/lacantera' },
+  { name: 'Mineral Group Guayana C.A.', description: 'Sistema empresarial de Mineral Group Guayana', url: 'https://github.com/Mgg-Sistemas/MGG' },
+  { name: 'SOS La Guaira', description: 'Plataforma web', url: sosLaGuairaUrl },
+  { name: 'Minería Internacional TS C.A.', description: 'Sistema de control interno de la cantera', url: 'https://github.com/Mgg-Sistemas/lacantera' },
   { name: 'Golden Touch 1127 C.A.', description: 'Sistema de gestión de Golden Touch', url: 'https://github.com/Mgg-Sistemas/Golden-Touch-1127-CA' },
   { name: 'Jeliro Metals Trading', description: 'Sitio web corporativo de Jeliro Metals', url: 'https://github.com/Mgg-Sistemas/JeliroMetalsTrading' },
   { name: 'Sistema Escoltas', description: 'Plataforma para la gestión de escoltas', url: 'https://github.com/Mgg-Sistemas/Sistema_Escoltas' },

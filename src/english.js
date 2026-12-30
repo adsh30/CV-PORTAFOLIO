@@ -36,7 +36,7 @@ export const english = new Map([
   ["Ver demo de","View demo for"],
   ["Código","Source code"],
   ["Ver código de","View source code for"],
-  ["Repositorios de Mgg-Sistemas","Mgg-Sistemas repositories"],
+  ["Proyectos y repositorios de Mgg-Sistemas","Mgg-Sistemas projects and repositories"],
   ["Otros repositorios","Other repositories"],
   ["Experiencia laboral","Work experience"],
   ["Habilidades técnicas","Technical skills"],

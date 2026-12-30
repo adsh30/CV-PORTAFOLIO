@@ -173,7 +173,7 @@ function Projects() {
           </article>
         ))}
       </div>
-      <h3 id="repositorios-mgg" className="demo-heading">{t("Repositorios de Mgg-Sistemas")}</h3>
+      <h3 id="repositorios-mgg" className="demo-heading">{t("Proyectos y repositorios de Mgg-Sistemas")}</h3>
       <ul aria-labelledby="repositorios-mgg" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {mggRepositories.map(({ name, description, url }) => (
           <li key={url}>
